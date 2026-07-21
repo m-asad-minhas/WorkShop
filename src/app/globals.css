@@ -1,0 +1,148 @@
+:root {
+  --background: #faf9f6;
+  /* Off-white warm tone */
+  --foreground: #2c2a29;
+  /* Very dark brown/grey */
+  --primary: #8a7a6b;
+  /* Muted taupe/gold */
+  --primary-hover: #6b5c50;
+  --accent: #b5a397;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(138, 122, 107, 0.2);
+  --glass-bg: rgba(250, 249, 246, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+  overflow: hidden;
+  /* Prevent fill images from escaping their containers */
+  position: relative;
+
+  /* Glassmorphism & Elegant Containers */
+  .glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  }
+
+  /* Typography */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    /* More elegant, less bold */
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-size: 4rem;
+    color: var(--foreground);
+  }
+
+  h2 {
+    font-size: 3rem;
+    color: var(--foreground);
+  }
+
+  h3 {
+    font-size: 2rem;
+    color: var(--primary);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 0;
+    /* Sharp, modern edges for elegant look */
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--foreground);
+    border-color: var(--foreground);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--foreground);
+    color: var(--foreground);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--foreground);
+    color: #fff;
+  }
+
+  /* Container */
+  .container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }

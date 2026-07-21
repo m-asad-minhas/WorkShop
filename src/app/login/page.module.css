@@ -1,0 +1,85 @@
+.page {
+  min-height: 100vh;
+}
+
+.splitContainer {
+  display: flex;
+  min-height: 100vh;
+}
+
+.imageSide {
+  flex: 1;
+  position: relative;
+  display: none;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(44, 42, 41, 0.4);
+}
+
+.formSide {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background);
+  padding: 2rem;
+}
+
+.formWrapper {
+  width: 100%;
+  max-width: 450px;
+}
+
+.formWrapper h1 {
+  margin-bottom: 0.5rem;
+}
+
+.formWrapper p {
+  color: #78716c;
+  margin-bottom: 2.5rem;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 1rem;
+  border-radius: 0;
+  transition: border-color 0.3s ease;
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.forgot {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .imageSide {
+    display: block;
+  }
+}

@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("CLIENT")
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  authorName  String
+  rating      Int
+  content     String
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id          String      @id @default(uuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id])
+  totalAmount Float
+  status      String      @default("PROCESSING") // PROCESSING, DISPATCHED, IN_TRANSIT, DELIVERED
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  productId String
+  product   Product? @relation(fields: [productId], references: [id])
+  title     String
+  quantity  Int
+  price     Float
+}
+
+model Product {
+  id          String      @id @default(uuid())
+  name        String
+  description String
+  price       Float
+  imageUrl    String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+}
+
+model ThemeSettings {
+  id                 String   @id @default(uuid())
+  theme              String   @default("LIGHT") // LIGHT, DARK
+  buttonColorPrimary String   @default("#8a7a6b")
+  buttonColorHover   String   @default("#6b5c50")
+  updatedAt          DateTime @updatedAt
+}

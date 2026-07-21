@@ -1,0 +1,291 @@
+.page {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ===== HERO BANNER ===== */
+.heroBanner {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.heroBannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(44, 42, 41, 0.88) 0%,
+    rgba(44, 42, 41, 0.45) 50%,
+    rgba(44, 42, 41, 0.1) 100%
+  );
+}
+
+.heroBannerContent {
+  position: relative;
+  z-index: 1;
+  padding: 4rem;
+  color: #fff;
+  width: 100%;
+}
+
+.heroLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.heroBannerContent h1 {
+  color: #fff;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 2rem;
+  line-height: 1.1;
+}
+
+.heroStats {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+.heroStat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.heroStatNum {
+  font-size: 2rem;
+  font-weight: 300;
+  color: #fff;
+  line-height: 1;
+}
+
+.heroStars {
+  color: #d4a644;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.heroStatLabel {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.heroStatDivider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.2);
+}
+
+/* ===== MAIN CONTENT ===== */
+.content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  padding: 5rem 2rem;
+  align-items: start;
+}
+
+/* ===== REVIEWS SECTION ===== */
+.reviewsSection {}
+
+.sectionTitle {
+  font-size: 1.75rem;
+  margin-bottom: 2.5rem;
+  color: var(--foreground);
+}
+
+.loading {
+  text-align: center;
+  padding: 4rem;
+  color: #78716c;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--card-border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.reviewsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* ===== REVIEW CARD ===== */
+.reviewCard {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: riseIn 0.6s ease-out backwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reviewCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.quoteIcon {
+  font-size: 4rem;
+  line-height: 0.7;
+  color: var(--primary);
+  opacity: 0.3;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.starRow {
+  display: flex;
+  gap: 2px;
+}
+
+.starFilled {
+  color: #d4a644;
+  font-size: 1.1rem;
+}
+
+.starEmpty {
+  color: #d5cdc8;
+  font-size: 1.1rem;
+}
+
+.reviewText {
+  font-style: italic;
+  color: #5c5552;
+  line-height: 1.85;
+  font-size: 0.975rem;
+  flex: 1;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-top: 1px solid var(--card-border);
+  padding-top: 1.25rem;
+  margin-top: auto;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.authorInfo h4 {
+  margin: 0 0 0.2rem;
+  font-size: 0.975rem;
+  color: var(--foreground);
+}
+
+.authorInfo p {
+  font-size: 0.8rem;
+  color: #a8a29e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== FORM SECTION ===== */
+.formSection {
+  position: sticky;
+  top: 6rem;
+}
+
+/* ===== BOTTOM BANNER ===== */
+.bottomBanner {
+  position: relative;
+  height: 40vh;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.bottomBannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 42, 41, 0.7);
+}
+
+.bottomBannerContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #fff;
+  padding: 2rem;
+}
+
+.bottomBannerContent h3 {
+  color: #fff;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.bottomBannerContent p {
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .formSection {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .reviewsGrid {
+    grid-template-columns: 1fr;
+  }
+  .heroStats {
+    gap: 1.5rem;
+  }
+  .heroBannerContent {
+    padding: 2rem;
+  }
+}

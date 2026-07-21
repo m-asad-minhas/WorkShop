@@ -1,0 +1,245 @@
+.page {
+  padding-top: 0;
+}
+
+/* === HERO === */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(250, 249, 246, 0.92) 0%,
+    rgba(250, 249, 246, 0.55) 60%,
+    rgba(250, 249, 246, 0.1) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding-top: 6rem;
+}
+
+.heroCard {
+  padding: 4rem;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+}
+
+.heroText {
+  font-size: 1.125rem;
+  color: #5c5552;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* === FEATURES === */
+.features {
+  padding: 7rem 2rem;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 4rem;
+  border-top: 1px solid var(--card-border);
+  padding-top: 4rem;
+}
+
+.featureItem { text-align: left; }
+
+.featureNumber {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.featureItem h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+
+.featureItem p {
+  color: #78716c;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* === GALLERY === */
+.gallery {
+  padding: 0 0 6rem;
+  overflow: hidden;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4px;
+  height: 70vh;
+  min-height: 400px;
+}
+
+.galleryRight {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+  height: 100%;
+}
+
+.galleryItem {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+}
+
+.galleryLarge {
+  height: 100%;
+}
+
+.galleryItem img {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.galleryItem:hover img {
+  transform: scale(1.08);
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(44, 42, 41, 0.6) 0%, transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.galleryItem:hover .galleryOverlay {
+  opacity: 1;
+}
+
+.galleryOverlay span {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* === STUDIO === */
+.studio {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.studioBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.studioOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(44, 42, 41, 0.85) 0%,
+    rgba(44, 42, 41, 0.4) 70%,
+    transparent 100%
+  );
+}
+
+.studioContent {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  padding: 6rem 2rem;
+}
+
+.studioLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.studioContent h2 {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.studioText {
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  line-height: 1.9;
+  font-size: 1.05rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .galleryRight {
+    height: auto;
+  }
+  /* Ensure Image component fills its container */
+  .galleryItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Fallback height for any gallery item (e.g., bedroom) */
+  .galleryItem {
+    min-height: 250px;
+  }
+  .galleryRight .galleryItem {
+    height: 45vh;
+  }
+  .galleryLarge { height: 55vh; }
+  .galleryItem { height: 55vh; }
+  .heroCard { padding: 2rem; }
+  .ctaGroup { flex-direction: column; }
+}
